@@ -9,12 +9,16 @@ class ShopTests(TestCase):
     password = "guitar-practice-2026"
 
     def setUp(self):
+        # У каждого тестового клиента свой набор cookie. Так имитируем два разных
+        # браузера.
         self.alice, self.a = self.register("alice@example.org")
         self.bob, self.b = self.register("bob@example.org")
         self.line = {"id": "picks", "variant": "0,88 мм", "qty": 2}
         self.checkout = {"items": [self.line], "name": "Покупатель",
                          "email": "buyer@example.org", "method": "courier", "address": "Тестовая 1"}
 
+    # **headers позволяет добавить именованные заголовки, например ключ повторной
+    # отправки.
     def send(self, client, path, data, owner="", **headers):
         return client.post(path, data, content_type="application/json", HTTP_X_SHOP_USER=str(owner),
                            HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value, **headers)
@@ -113,6 +117,7 @@ class StorefrontTests(TestCase):
     def setUp(self):
         self.client = Client(enforce_csrf_checks=True)
 
+    # Передаём CSRF-токен из cookie клиента при отправке тестовой формы.
     def post_form(self, path, **fields):
         fields["csrfmiddlewaretoken"] = self.client.cookies["csrftoken"].value
         return self.client.post(path, fields)
@@ -157,6 +162,7 @@ class StorefrontTests(TestCase):
         self.assertContains(self.client.get(receipt_path), "Заказ оформлен")
         self.post_form("/logout/", owner=alice)
         self.post_form("/login/", email="boris@example.org", password="guitarshop123")
+        # Проверяем, что второй покупатель не может открыть квитанцию первого.
         self.assertEqual(self.client.get(receipt_path).status_code, 404)
         self.assertEqual(self.post_form(receipt_path, owner=boris).status_code, 404)
         self.assertContains(self.client.get("/account/"), "Заказов пока нет")

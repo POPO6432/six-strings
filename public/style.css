@@ -1,3 +1,4 @@
+/* Переменные в :root задают общие цвета. Например, var(--red) подставляет цвет кнопки. */
 :root {
   font-family: Inter, "Helvetica Neue", Arial, sans-serif;
   color: #201e1b;
@@ -227,6 +228,7 @@ p {
   color: white;
   border-color: #24221e;
 }
+/* repeat создаёт три равные колонки для карточек каталога. */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -495,6 +497,7 @@ small {
 [role="alert"] {
   color: #9a2d10;
 }
+/* На узком экране каталог переходит на две колонки. */
 @media (max-width: 800px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

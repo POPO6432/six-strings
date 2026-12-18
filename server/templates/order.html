@@ -4,6 +4,7 @@
   <section class="wrap inner receipt">
     <div class="eyebrow">Учебный магазин</div>
     <h1>
+      {# Пока статус pending, покупатель может подтвердить демо-оплату. #}
       {% if order.status == "pending" %}
         Демо-оплата
       {% else %}

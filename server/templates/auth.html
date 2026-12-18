@@ -11,6 +11,7 @@
     </h1>
     <p>В аккаунте сохраняются ваша корзина и заказы.</p>
     <form class="account-form" method="post">
+      {# Django добавляет скрытое поле с токеном для проверки POST. #}
       {% csrf_token %}
       <input type="hidden" name="next" value="{{ following }}">
       {% if register %}

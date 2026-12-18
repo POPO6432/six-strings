@@ -34,6 +34,7 @@
       {% endfor %}
     </nav>
     <div class="grid">
+      {# На каждом проходе p содержит один товар из выбранной категории. #}
       {% for p in products %}
         <a class="card" href="{% url 'product' p.id %}">
           <div class="photo">

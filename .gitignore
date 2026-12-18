@@ -1,9 +1,11 @@
 node_modules/
 dist/
+# Личные заказы, сессии и ключ подписи хранятся на компьютере владельца.
 data/
 .env*
 .DS_Store
 outputs/
 
+# Зависимости устанавливаются локально из requirements.txt.
 .venv/
 __pycache__/

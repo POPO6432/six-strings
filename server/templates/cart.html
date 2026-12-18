@@ -4,6 +4,7 @@
   <section class="wrap inner account-page">
     <a class="back" href="/#catalog">К каталогу</a>
     <h1>Корзина</h1>
+    {# Каждая позиция получает свою форму и кнопки изменения количества. #}
     {% for l in lines %}
       <div class="line">
         <img src="/images/{{ l.id }}.webp" alt="">

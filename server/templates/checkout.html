@@ -16,6 +16,7 @@
             <a href="?method=courier" {% if method == "courier" %}aria-current="true"{% endif %}>Курьер · 500 ₽</a>
           </nav>
           <form method="post">
+            {# Снимок заказа возвращается на сервер вместе с контактами для проверки подписи. #}
             {% csrf_token %}
             <input type="hidden" name="owner" value="{{ user.pk }}">
             <input type="hidden" name="snapshot" value="{{ snapshot }}">

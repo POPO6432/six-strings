@@ -24,6 +24,7 @@
           <input type="hidden" name="delta" value="1">
           <fieldset>
             <legend>{{ product.option }}</legend>
+            {# Первая радиокнопка выбрана по умолчанию через forloop.first. #}
             {% for v in product.variants %}
               <label class="radio">
                 <input type="radio" name="variant" value="{{ v }}" {% if forloop.first %}checked{% endif %}>

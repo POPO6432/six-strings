@@ -14,6 +14,7 @@
       <button class="account-switch">Выйти из аккаунта</button>
     </form>
     <h2>Мои заказы</h2>
+    {# Цикл выводит заказы владельца. Ветка empty срабатывает при пустой истории. #}
     {% for o in orders %}
       <a class="summary-row" href="{% url 'order' o.id %}">
         <span>

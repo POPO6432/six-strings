@@ -8,6 +8,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
 
+    # Первая миграция приложения создаёт начальную схему корзины и заказов.
     initial = True
 
     # Перед созданием корзин и заказов нужна таблица пользователей.
